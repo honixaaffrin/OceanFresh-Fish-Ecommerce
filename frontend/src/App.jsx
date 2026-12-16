@@ -4,7 +4,7 @@ import './App.css'
 import ProductCard from './components/ProductCard'
 import AdminPanel from './admin/AdminPanel'
 
-const API_URL = 'http://localhost:5000/api/products'
+const API_URL = 'https://oceanfresh-fish-ecommerce.onrender.com/api/products'
 
 function App() {
   const [products, setProducts] = useState([])
@@ -43,7 +43,6 @@ function App() {
 
   const categories = ['All', 'Fresh Fish', 'Prawns', 'Crabs', 'Squid']
 
-  // Search and category filter
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
@@ -56,7 +55,7 @@ function App() {
     return matchesSearch && matchesCategory
   })
 
-  // Add product to MongoDB
+  // Add product
   const addProduct = async (newProduct) => {
     const response = await fetch(API_URL, {
       method: 'POST',
@@ -78,7 +77,7 @@ function App() {
     ])
   }
 
-  // Update product in MongoDB
+  // Update product
   const updateProduct = async (id, updatedProduct) => {
     const response = await fetch(`${API_URL}/${id}`, {
       method: 'PUT',
@@ -103,7 +102,7 @@ function App() {
     )
   }
 
-  // Delete product from MongoDB
+  // Delete product
   const deleteProduct = async (id) => {
     const response = await fetch(`${API_URL}/${id}`, {
       method: 'DELETE'

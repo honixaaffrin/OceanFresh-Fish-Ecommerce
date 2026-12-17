@@ -123,4 +123,4 @@ MongoDB Atlas is used to store product information. Product data is retrieved an
 
 **Honixa Affrin G A**
 
-B.E. Computer Science and
+B.E. Computer Science and Engineering
